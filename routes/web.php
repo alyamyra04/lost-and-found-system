@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ItemReportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClaimController;
+use App\Http\Controllers\CategoryController;
 
 // Redirect homepage to Item Reports
 Route::redirect('/', '/item-reports');
@@ -51,3 +52,6 @@ Route::put('/claims/{id}', [ClaimController::class, 'update'])
 
 Route::delete('/claims/{id}', [ClaimController::class, 'destroy'])
     ->name('claims.destroy');
+
+// Categories CRUD Routes
+Route::resource('categories', CategoryController::class);
