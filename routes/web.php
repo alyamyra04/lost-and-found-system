@@ -6,8 +6,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\CategoryController;
 
-// Redirect homepage to Item Reports
-Route::redirect('/', '/item-reports');
+// Display homepage
+Route::get('/', function () {
+    return view('home');
+});
 
 // Item Reports CRUD Routes
 Route::get('/item-reports', [ItemReportController::class, 'index'])

@@ -44,10 +44,8 @@ class ItemReportController extends Controller
 
         ItemReport::create($validated);
 
-        return redirect(
-    'https://didactic-couscous-4qj7gg7xwgqph7rpw-8000.app.github.dev/item-reports'
-)->with('success', 'Item report created successfully.');
-
+        return redirect('/item-reports')
+            ->with('success', 'Item report created successfully.');
     }
 
     // Display one item report
@@ -86,10 +84,8 @@ class ItemReportController extends Controller
 
         $itemReport->update($validated);
 
-        return redirect(
-    'https://didactic-couscous-4qj7gg7xwgqph7rpw-8000.app.github.dev/item-reports'
-)->with('success', 'Item report updated successfully.');
-
+        return redirect('/item-reports')
+            ->with('success', 'Item report updated successfully.');
     }
 
     // Delete item report
@@ -99,9 +95,7 @@ class ItemReportController extends Controller
 
         $itemReport->delete();
 
-       return redirect(
-    'https://didactic-couscous-4qj7gg7xwgqph7rpw-8000.app.github.dev/item-reports'
-)->with('success', 'Item report deleted successfully.');
+        return redirect('/item-reports')
+            ->with('success', 'Item report deleted successfully.');
     }
 }
-
