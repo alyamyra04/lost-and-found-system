@@ -1,128 +1,133 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Item Report Details</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+@section('title', 'Item Report Details')
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-            color: #333;
-        }
+@section('content')
 
-        .container {
-            max-width: 700px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        h1 {
-            margin-top: 0;
-        }
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+    }
 
-        .details {
-            margin-top: 25px;
-        }
+    h1 {
+        margin-top: 0;
+    }
 
-        .details p {
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
+    p {
+        color: #666;
+    }
 
-        .details strong {
-            display: inline-block;
-            width: 160px;
-        }
+    .details {
+        margin-top: 25px;
+    }
 
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-        }
+    .details p {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 6px;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
+    .details strong {
+        display: inline-block;
+        width: 160px;
+    }
 
-        .edit {
-            background: #2563eb;
-        }
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
 
-        .delete {
-            background: #dc2626;
-        }
+    .btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        cursor: pointer;
+    }
 
-        .back {
-            background: #6b7280;
-        }
+    .edit {
+        background: #2563eb;
+    }
 
-        form {
-            margin: 0;
-        }
-    </style>
-</head>
+    .edit:hover {
+        background: #1d4ed8;
+    }
 
-<body>
-    <div class="container">
+    .delete {
+        background: #dc2626;
+    }
 
-        <h1>Item Report Details</h1>
-        <p>View information about the lost or found item.</p>
+    .delete:hover {
+        background: #b91c1c;
+    }
 
-        <div class="details">
-            <p><strong>Report ID:</strong> {{ $itemReport->id }}</p>
-            <p><strong>Item Name:</strong> {{ $itemReport->item_name }}</p>
-            <p><strong>Category:</strong> {{ $itemReport->category->category_name ?? 'N/A' }}</p>
-            <p><strong>Description:</strong> {{ $itemReport->description }}</p>
-            <p><strong>Report Type:</strong> {{ $itemReport->report_type }}</p>
-            <p><strong>Location:</strong> {{ $itemReport->location }}</p>
-            <p><strong>Date Reported:</strong> {{ $itemReport->date_reported }}</p>
-            <p><strong>Status:</strong> {{ $itemReport->status }}</p>
-            <p><strong>Reported By:</strong> {{ $itemReport->user->name ?? 'N/A' }}</p>
-        </div>
+    .back {
+        background: #6b7280;
+    }
 
-        <div class="actions">
+    .back:hover {
+        background: #4b5563;
+    }
 
-            <a href="/item-reports/{{ $itemReport->id }}/edit" class="btn edit">
-                Edit Report
-            </a>
+    .actions form {
+        margin: 0;
+    }
+</style>
 
-            <form action="/item-reports/{{ $itemReport->id }}"
-                  method="POST"
-                  onsubmit="return confirm('Are you sure you want to delete this report?');">
+<div class="container">
 
-                @csrf
-                @method('DELETE')
+    <h1>Item Report Details</h1>
+    <p>View information about the lost or found item.</p>
 
-                <button type="submit" class="btn delete">
-                    Delete Report
-                </button>
-            </form>
+    <div class="details">
+        <p><strong>Report ID:</strong> {{ $itemReport->id }}</p>
+        <p><strong>Item Name:</strong> {{ $itemReport->item_name }}</p>
+        <p><strong>Category:</strong> {{ $itemReport->category->category_name ?? 'N/A' }}</p>
+        <p><strong>Description:</strong> {{ $itemReport->description }}</p>
+        <p><strong>Report Type:</strong> {{ $itemReport->report_type }}</p>
+        <p><strong>Location:</strong> {{ $itemReport->location }}</p>
+        <p><strong>Date Reported:</strong> {{ $itemReport->date_reported }}</p>
+        <p><strong>Status:</strong> {{ $itemReport->status }}</p>
+        <p><strong>Reported By:</strong> {{ $itemReport->user->name ?? 'N/A' }}</p>
+    </div>
 
-            <a href="/item-reports" class="btn back">
-                Back to Reports
-            </a>
+    <div class="actions">
 
-        </div>
+        <a href="/item-reports/{{ $itemReport->id }}/edit" class="btn edit">
+            Edit Report
+        </a>
+
+        <form action="/item-reports/{{ $itemReport->id }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this report?');">
+
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="btn delete">
+                Delete Report
+            </button>
+        </form>
+
+        <a href="/item-reports" class="btn back">
+            Back to Reports
+        </a>
 
     </div>
-</body>
-</html>
+
+</div>
+
+@endsection

@@ -1,142 +1,145 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Item Report</title>
+@extends('layouts.app')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-            color: #333;
-        }
+@section('title', 'Edit Item Report')
 
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
+@section('content')
 
-        h1 {
-            margin-top: 0;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
+    .container {
+        max-width: 650px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+    }
 
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+    h1 {
+        margin-top: 0;
+    }
 
-        textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
+    p {
+        color: #666;
+    }
 
-        button {
-            margin-top: 20px;
-            padding: 11px 18px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
 
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            margin-left: 12px;
-            color: #2563eb;
-            text-decoration: none;
-        }
+    input, select, textarea {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+    }
 
-        .error {
-            color: #dc2626;
-            font-size: 14px;
-        }
-    </style>
-</head>
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
 
-<body>
-    <div class="container">
+    button {
+        margin-top: 20px;
+        padding: 11px 18px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+    }
 
-        <h1>Edit Item Report</h1>
-        <p>Update the details of this item report.</p>
+    button:hover {
+        background: #1d4ed8;
+    }
 
-        @if ($errors->any())
-            <div class="error">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    .back {
+        display: inline-block;
+        margin-top: 15px;
+        color: #2563eb;
+        text-decoration: none;
+    }
 
-        <form action="https://didactic-couscous-4qj7gg7xwgqph7rpw-8000.app.github.dev/item-reports/{{ $itemReport->id }}" method="POST">
-            @csrf
-            @method('PUT')
+    .error {
+        color: #dc2626;
+        font-size: 14px;
+    }
+</style>
 
-            <label>Item Name</label>
-            <input type="text" name="item_name"
-                value="{{ old('item_name', $itemReport->item_name) }}" required>
+<div class="container">
 
-            <label>Category</label>
-            <select name="category_id" required>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ old('category_id', $itemReport->category_id) == $category->id ? 'selected' : '' }}>
-                        {{ $category->category_name }}
-                    </option>
+    <h1>Edit Item Report</h1>
+    <p>Update the details of this item report.</p>
+
+    @if ($errors->any())
+        <div class="error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
                 @endforeach
-            </select>
+            </ul>
+        </div>
+    @endif
 
-            <label>Description</label>
-            <textarea name="description" required>{{ old('description', $itemReport->description) }}</textarea>
+    <form action="{{ url('/item-reports/' . $itemReport->id) }}" method="POST">
+        @csrf
+        @method('PUT')
 
-            <label>Report Type</label>
-            <select name="report_type" required>
-                <option value="Lost" {{ old('report_type', $itemReport->report_type) == 'Lost' ? 'selected' : '' }}>Lost</option>
-                <option value="Found" {{ old('report_type', $itemReport->report_type) == 'Found' ? 'selected' : '' }}>Found</option>
-            </select>
+        <label>Item Name</label>
+        <input type="text" name="item_name"
+            value="{{ old('item_name', $itemReport->item_name) }}" required>
 
-            <label>Location</label>
-            <input type="text" name="location"
-                value="{{ old('location', $itemReport->location) }}" required>
+        <label>Category</label>
+        <select name="category_id" required>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ old('category_id', $itemReport->category_id) == $category->id ? 'selected' : '' }}>
+                    {{ $category->category_name }}
+                </option>
+            @endforeach
+        </select>
 
-            <label>Date Reported</label>
-            <input type="date" name="date_reported"
-                value="{{ old('date_reported', $itemReport->date_reported) }}" required>
+        <label>Description</label>
+        <textarea name="description" required>{{ old('description', $itemReport->description) }}</textarea>
 
-            <label>Image Path (Optional)</label>
-            <input type="text" name="image"
-                value="{{ old('image', $itemReport->image) }}">
+        <label>Report Type</label>
+        <select name="report_type" required>
+            <option value="Lost" {{ old('report_type', $itemReport->report_type) == 'Lost' ? 'selected' : '' }}>Lost</option>
+            <option value="Found" {{ old('report_type', $itemReport->report_type) == 'Found' ? 'selected' : '' }}>Found</option>
+        </select>
 
-            <label>Status</label>
-            <input type="text" name="status"
-                value="{{ old('status', $itemReport->status) }}" required>
+        <label>Location</label>
+        <input type="text" name="location"
+            value="{{ old('location', $itemReport->location) }}" required>
 
-            <button type="submit">Update Report</button>
-        </form>
+        <label>Date Reported</label>
+        <input type="date" name="date_reported"
+            value="{{ old('date_reported', $itemReport->date_reported) }}" required>
 
-        <a href="{{ route('item-reports.index') }}">
-            ← Back to Item Reports
-        </a>
+        <label>Image Path (Optional)</label>
+        <input type="text" name="image"
+            value="{{ old('image', $itemReport->image) }}">
 
-    </div>
-</body>
-</html>
+        <label>Status</label>
+        <input type="text" name="status"
+            value="{{ old('status', $itemReport->status) }}" required>
+
+        <button type="submit">Update Report</button>
+    </form>
+
+    <a href="{{ route('item-reports.index') }}" class="back">
+        ← Back to Item Reports
+    </a>
+
+</div>
+
+@endsection
