@@ -21,6 +21,17 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Setup (XAMPP/Laragon + MySQL)
+
+1. Start Apache and MySQL
+2. Create a MySQL database named 'lost-and-found'
+3. Copy '.env.example' to '.env'
+4. Run:
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   php artisan serve
+   
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
